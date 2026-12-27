@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آفاق | دليلك السياحي البصري لأجمل وجهات العالم</title>
+  <meta name="description" content="استكشف أجمل الوجهات السياحية في العالم عبر واجهة سينمائية متحركة ومعرض صور عالي الدقة مع تفاصيل كاملة لكل وجهة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="آفاق - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </span>
+        <span>
+          آفاق
+          <span class="brand-sub">للسياحة والاستكشاف</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#hero" class="is-active">الواجهة</a>
+        <a href="#destinations">الوجهات</a>
+        <a href="#gallery">المعرض السريع</a>
+        <a href="./details.html?id=santorini">صفحة التفاصيل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="favoritesFilterBtn" type="button" aria-label="عرض الوجهات المحفوظة" title="المفضلة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="favBadge" data-count="0">0</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+          <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Animated Slider -->
+    <section class="hero-slider" id="hero" aria-label="معرض الشرائح المتحرك لأبرز الوجهات">
+      <div class="slides-viewport" id="slidesViewport"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text" id="heroText"></div>
+
+        <div class="slider-footer">
+          <div class="slider-controls">
+            <div class="slider-arrows">
+              <button class="slider-arrow" id="prevSlideBtn" type="button" aria-label="الشريحة السابقة">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <button class="slider-arrow" id="nextSlideBtn" type="button" aria-label="الشريحة التالية">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="slider-arrow" id="toggleAutoplayBtn" type="button" aria-label="إيقاف أو تشغيل العرض التلقائي" title="تشغيل / إيقاف">
+                <svg id="autoplayIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <div class="slider-counter">
+              <span id="slideCounter">01 / 05</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="thumbs-strip" id="thumbsStrip" aria-label="مصغرات الشرائح"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">استكشف العالم</span>
+          <h2 class="section-title">وجهات مختارة بعدسة سينمائية</h2>
+          <p class="section-desc">اختر أي وجهة لفتح صفحة التفاصيل الكاملة واستعراض الصور عالية الدقة وتجارب السفر الموصى بها.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="تصنيفات الوجهات">
+            <button class="pill-btn is-active" data-filter="all" type="button">الكل</button>
+            <button class="pill-btn" data-filter="islands" type="button">شواطئ وجزر</button>
+            <button class="pill-btn" data-filter="nature" type="button">جبال وطبيعة</button>
+            <button class="pill-btn" data-filter="heritage" type="button">تراث وتاريخ</button>
+            <button class="pill-btn" data-filter="cities" type="button">مدن وثقافة</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن وجهة أو دولة..." aria-label="ابحث عن وجهة أو دولة" />
+          </div>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Gallery Strip -->
+    <section class="section" id="gallery" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">المعرض البصري</span>
+          <h2 class="section-title">لقطات تنتظرك في صفحة التفاصيل</h2>
+        </div>
+        <div class="gallery-strip" id="galleryStrip"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> آفاق للسياحة والاستكشاف — تصميم متجاوب عالي الدقة.</p>
+      <a href="#hero" class="dest-link">العودة إلى الأعلى ↑</a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

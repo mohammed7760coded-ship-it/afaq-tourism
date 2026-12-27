@@ -1,0 +1,8 @@
+{
+  "name": "afaq-tourism-portal",
+  "type": "static",
+  "language": "html/css/js",
+  "entry_point": "index.html",
+  "port": null,
+  "needs_db": false
+}

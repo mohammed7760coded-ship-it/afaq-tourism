@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل الوجهة ومعرض الصور | آفاق</title>
+  <meta name="description" content="صفحة عرض التفاصيل والصور عالية الدقة للوجهات السياحية مع عارض ملء الشاشة ونصائح السفر." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="page-details">
+  <header class="navbar is-scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="آفاق - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </span>
+        <span>
+          آفاق
+          <span class="brand-sub">عرض التفاصيل والصور</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="./index.html">الواجهة الرئيسية</a>
+        <a href="./index.html#destinations">جميع الوجهات</a>
+        <a href="#related">وجهات مشابهة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn surface-btn" id="themeToggleBtn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="details-hero">
+      <div class="details-backdrop" aria-hidden="true">
+        <img id="backdropImg" src="" alt="" />
+      </div>
+
+      <div class="container details-hero-inner">
+        <div class="breadcrumb-bar">
+          <a href="./index.html" class="back-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            العودة إلى الرئيسية
+          </a>
+
+          <div class="details-actions">
+            <button class="btn btn-surface" id="saveDetailBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span id="saveDetailLabel">حفظ</span>
+            </button>
+            <button class="btn btn-surface" id="shareDetailBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              مشاركة
+            </button>
+          </div>
+        </div>
+
+        <div class="details-layout" id="detailsLayout">
+          <!-- Photo Stage -->
+          <div>
+            <div class="stage-card">
+              <div class="stage-viewport" id="stageViewport" role="button" tabindex="0" aria-label="فتح الصورة بملء الشاشة">
+                <img id="mainStageImg" src="" alt="صورة الوجهة السياحية" />
+                <span class="stage-counter" id="stageCounter">1 / 3</span>
+                <button class="stage-expand-btn" id="openLightboxBtn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                  ملء الشاشة
+                </button>
+              </div>
+              <div class="stage-caption-bar">
+                <strong id="stageCaption"></strong>
+                <span class="stage-caption-meta" id="stageCamera"></span>
+              </div>
+            </div>
+
+            <div class="detail-thumbs" id="detailThumbs" aria-label="صور الوجهة المصغرة"></div>
+          </div>
+
+          <!-- Editorial Details Panel -->
+          <aside class="info-panel" id="infoPanel"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Destinations -->
+    <section class="section" id="related" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">استكشف المزيد</span>
+          <h2 class="section-title">وجهات قد تنال إعجابك</h2>
+        </div>
+        <div class="destinations-grid" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عارض الصور بملء الشاشة">
+    <div class="lightbox-top">
+      <span id="lightboxCounter">1 / 3</span>
+      <div class="details-actions">
+        <button class="slider-arrow" id="lightboxZoomBtn" type="button" aria-label="تكبير أو تصغير الصورة" title="تكبير / تصغير">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+        <button class="slider-arrow" id="closeLightboxBtn" type="button" aria-label="إغلاق العارض">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" type="button" aria-label="الصورة السابقة">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="معاينة الصورة بملء الشاشة" />
+      <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" type="button" aria-label="الصورة التالية">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-caption">
+      <strong id="lightboxCaption"></strong>
+      <span id="lightboxMeta"></span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> آفاق للسياحة والاستكشاف.</p>
+      <a href="./index.html" class="dest-link">العودة إلى الواجهة الرئيسية ←</a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./details.js"></script>
+</body>
+</html>
